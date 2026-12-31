@@ -34,9 +34,24 @@ echo "using: $DC"
 say "Checking ports"
 # this server already runs sas-go on 8080/8081/8880, apache on 80/443 and MySQL 5.7 on 3306.
 # the panel takes 8090 and its own MySQL takes 127.0.0.1:3307; nothing else is touched.
+# a port held by our own containers means this is an update, not a fresh install
+port_owner() {
+  local cid
+  cid="$(docker ps -q --filter "publish=$1" 2>/dev/null | head -1)"
+  if [ -n "$cid" ]; then
+    docker inspect -f '{{.Name}}' "$cid" 2>/dev/null | sed 's|^/||'
+  fi
+}
 for p in "$PANEL_PORT" "$DB_HOST_PORT"; do
   if ss -ltn 2>/dev/null | awk '{print $4}' | grep -qE "[:.]$p$"; then
-    die "port $p is already in use on this server"
+    owner="$(port_owner "$p")"
+    if [ -z "$owner" ] && docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^nuxbill-'; then
+      owner="nuxbill-containers"
+    fi
+    case "$owner" in
+      nuxbill-*) echo "port $p is held by $owner (this install) - updating in place" ;;
+      *) die "port $p is already in use on this server${owner:+ by $owner}" ;;
+    esac
   fi
 done
 if [ "$PANEL_PORT" = "8080" ] || [ "$PANEL_PORT" = "8081" ] || [ "$PANEL_PORT" = "8880" ]; then
@@ -46,6 +61,10 @@ if [ "$DB_HOST_PORT" = "3306" ]; then
   die "port 3306 is the SAS MySQL 5.7 server, never use it (default is 3307)"
 fi
 echo "ports $PANEL_PORT (panel) and $DB_HOST_PORT (panel MySQL) are free"
+
+if [ -f "$APP_DIR/.env" ]; then
+  say "Updating the existing install in $APP_DIR (database and backups are kept)"
+fi
 
 say "Copying files to $APP_DIR"
 mkdir -p "$APP_DIR/data/db" "$APP_DIR/data/backups" "$APP_DIR/schema"
@@ -74,7 +93,7 @@ say "Building the panel image (first time takes a few minutes)"
 $DC build
 
 say "Starting MySQL and the panel"
-$DC up -d
+$DC up -d --force-recreate
 
 say "Waiting for the panel"
 if command -v curl >/dev/null 2>&1; then

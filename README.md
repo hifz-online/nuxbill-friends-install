@@ -46,14 +46,21 @@ docker-compose restart panel
 docker-compose down            # إيقاف (الداتا محفوظة في ./data)
 ```
 
-## تحديث الثيم أو أي ملف بناء
+## تحديث الحزمة (ثيم أو أي ملف)
+
+أمرين، والداتابيز والباكب مش بيتأثروا:
+
+```bash
+cd /tmp/nuxbill-friends && sudo git pull
+sudo bash /tmp/nuxbill-friends/install.sh
+```
+
+السكربت بيعرف إن البانل متسطّب قبل كده (البورتات ماسكها كونتينرات `nuxbill-*`)، بيحتفظ بـ`.env` وبباسورد الداتابيز، بيعيد بناء الصورة ويعيد تشغيل الكونتينرات. لو عايز الثيم بس من غير سكربت:
 
 ```bash
 cd /opt/nuxbill
 docker-compose build panel && docker-compose up -d panel
 ```
-
-الداتابيز مش بتتأثر.
 
 ## استرجاع نسخة
 
