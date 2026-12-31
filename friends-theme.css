@@ -1,0 +1,358 @@
+/* ==========================================================================
+   Friends — light admin theme for PHPNuxBill Ultimate 2027.1.1.1
+   Look: Friends / SAS GO. CSS only. Load AFTER admin-chrome.css.
+   Palette: indigo #6366F1, page #F1F5F9, white cards, emerald #10B981,
+   amber #F59E0B, rose #F43F5E. Cairo. RTL.
+   Every surface rule keeps the body.as-chrome.modern-skin-dark prefix and
+   !important, because the base skin paints them that way and a bare selector
+   loses on specificity.
+   ========================================================================== */
+
+@font-face{
+  font-family:'FriendsCairo';
+  src:url('fonts/Cairo.ttf') format('truetype');
+  font-weight:200 900;font-display:swap;
+}
+
+/* ---------- tokens: admin chrome (header, menu, footer) ---------- */
+body.as-chrome.modern-skin-dark,
+body.as-chrome.modern-skin-dark.dark-mode{
+  --as-bg:#FFFFFF;
+  --as-sub:#F8FAFC;
+  --as-border:#E2E8F0;
+  --as-text:#0F172A;
+  --as-muted:#64748B;
+  --as-hover:#F1F5F9;
+  --as-accent:#6366F1;
+  --as-active-bg:#6366F1;
+  --as-active-text:#FFFFFF;
+  --as-pill-bg:#6366F1;
+  --as-pill-text:#FFFFFF;
+  --as-flyout-shadow:0 16px 40px rgba(15,23,42,.14),0 2px 6px rgba(15,23,42,.06);
+  --as-btn-hover:#F1F5F9;
+  --as-btn-hover-text:#4F46E5;
+}
+
+/* ---------- tokens: page surfaces ---------- */
+body,body.dark-mode,.dark-mode{
+  --bg-primary:#F1F5F9;
+  --bg-secondary:#FFFFFF;
+  --bg-content:#F1F5F9;
+  --bg-footer:#FFFFFF;
+  --text-primary:#0F172A;
+  --text-secondary:#475569;
+  --border-color:#E2E8F0;
+  --gray-light:#F8FAFC;
+  --gray-dark:#475569;
+  --button-bg:#FFFFFF;
+  --button-text:#334155;
+  --button-border:#E2E8F0;
+  --skeleton-bg:#F1F5F9;
+  --skeleton-highlight:#E2E8F0;
+  --chart-grid:rgba(15,23,42,.06);
+  --sidebar-bg:#FFFFFF;
+  --sidebar-active-bg:#6366F1;
+  --sidebar-hover-bg:#F1F5F9;
+}
+
+/* ---------- base ---------- */
+html,body{background:#F1F5F9 !important;color:#0F172A}
+body,h1,h2,h3,h4,h5,h6,.h1,.h2,.h3,.h4,.h5,.h6,
+.btn,.form-control,.select2-container,.table,.box-title,.summary-card,
+.sidebar-menu,.main-header,.content-header,.panel,.nav-tabs,.modal-content,.label,.badge{
+  font-family:'FriendsCairo',-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif !important;
+  font-variant-numeric:tabular-nums;
+}
+::selection{background:rgba(99,102,241,.18);color:#0F172A}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:#F1F5F9}
+::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:8px}
+
+/* ---------- brand ---------- */
+body.as-chrome .main-header .logo{background:#FFFFFF !important;border-color:#E2E8F0 !important;
+  display:flex;align-items:center;justify-content:center}
+body.as-chrome .main-header .logo .logo-lg{
+  background:linear-gradient(100deg,#E5268C 0%,#A22BE0 30%,#1FCB6B 66%,#22C7E8 100%);
+  border-radius:7px;padding:2px 12px 3px;display:inline-block;transform:rotate(-2.5deg);
+  box-shadow:0 6px 16px -8px rgba(99,102,241,.55);
+}
+body.as-chrome .main-header .logo .logo-name{font-size:0 !important;line-height:1}
+body.as-chrome .main-header .logo .logo-name::after{
+  content:"Friends";font-size:19px;font-weight:900;font-style:italic;letter-spacing:-.6px;color:#fff;
+  text-shadow:0 1px 2px rgba(0,0,0,.22);
+}
+body.as-chrome .main-header .logo .logo-edition{display:none !important}
+body.as-chrome .main-header .logo .logo-mini b{font-size:0}
+body.as-chrome .main-header .logo .logo-mini b::after{content:"F";font-size:16px;font-weight:900;color:#fff}
+body.as-chrome .main-header .navbar{background:#FFFFFF !important;border-color:#E2E8F0 !important}
+
+/* ---------- sidebar ---------- */
+body.as-chrome .sidebar-menu > li > a{color:#475569 !important;border-radius:10px;margin:2px 8px;font-weight:600}
+body.as-chrome .sidebar-menu > li > a:hover,
+body.as-chrome .sidebar-menu > li > a:focus{background:#F1F5F9 !important;color:#0F172A !important}
+body.as-chrome .sidebar-menu > li.active > a{
+  background:#6366F1 !important;color:#FFFFFF !important;
+  box-shadow:0 8px 20px -10px rgba(99,102,241,.9);
+}
+body.as-chrome .sidebar-menu > li.active > a .icon,
+body.as-chrome .sidebar-menu > li.active > a i{color:#fff !important}
+body.as-chrome .sidebar-menu .treeview-menu{background:transparent !important}
+body.as-chrome .sidebar-menu .treeview-menu > li > a{color:#64748B !important}
+body.as-chrome .sidebar-menu .treeview-menu > li.active > a,
+body.as-chrome .sidebar-menu .treeview-menu > li > a:hover{color:#4F46E5 !important;background:#F8FAFC !important}
+
+/* page canvas: chrome paints it from --as-bg, so restate it here */
+body.as-chrome.modern-skin-dark .content-wrapper,
+body.as-chrome.modern-skin-dark .content-header,
+body.as-chrome.modern-skin-dark .content,
+body.as-chrome.modern-skin-dark .right-side{background-color:#F1F5F9 !important}
+body.as-chrome.modern-skin-dark .main-footer{background-color:#FFFFFF !important;border-top:1px solid #E2E8F0 !important}
+
+/* ---------- headings ---------- */
+body.as-chrome .content-header h1{font-size:20px !important;font-weight:800 !important;color:#0F172A !important;letter-spacing:-.3px}
+body.as-chrome .content{padding:18px 18px 26px}
+
+/* ---------- KPI cards ---------- */
+body.as-chrome .summary-card{
+  background:#FFFFFF !important;border:1px solid #E9EEF4 !important;
+  border-radius:14px !important;padding:16px 18px 15px !important;
+  box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px -18px rgba(15,23,42,.35) !important;
+  color:#0F172A !important;position:relative;overflow:hidden;
+}
+body.as-chrome .summary-card h5{
+  color:#334155 !important;font-size:12.5px !important;font-weight:700 !important;
+  min-height:36px;display:flex;align-items:center;padding-left:46px;position:relative;
+}
+body.as-chrome .summary-card h5::after{
+  content:"";position:absolute;left:0;top:0;width:34px;height:34px;border-radius:10px;
+  background-repeat:no-repeat;background-position:center;background-size:17px;
+  background-color:#EEF2FF;
+}
+body.as-chrome .summary-card .value{
+  color:#0F172A !important;font-size:30px !important;font-weight:800 !important;
+  letter-spacing:-1px;margin:8px 0 0 !important;line-height:1.15;
+}
+/* the four KPI tiles, in order: connected / license state / license expiry / users */
+body.as-chrome .content .row > a:nth-child(1) .summary-card h5::after{
+  background-color:#ECFDF5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='%2310B981' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12.5a10 10 0 0 1 14 0'/%3E%3Cpath d='M8.5 16a5.5 5.5 0 0 1 7 0'/%3E%3Cpath d='M12 19.5h.01'/%3E%3C/svg%3E");
+}
+body.as-chrome .content .row > a:nth-child(1) .summary-card .value{color:#10B981 !important}
+body.as-chrome .content .row > a:nth-child(n+2) .summary-card .value{color:#0F172A !important}
+body.as-chrome .content .row > a:nth-child(2) .summary-card h5::after{
+  background-color:#F5F3FF;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='%238B5CF6' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3Z'/%3E%3C/svg%3E");
+}
+body.as-chrome .content .row > a:nth-child(3) .summary-card h5::after{
+  background-color:#FFFBEB;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='%23F59E0B' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5V12l3 2'/%3E%3C/svg%3E");
+}
+body.as-chrome .content .row > a:nth-child(4) .summary-card h5::after{
+  background-color:#EEF2FF;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='%236366F1' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='8' r='3.2'/%3E%3Cpath d='M2.8 20a6.2 6.2 0 0 1 12.4 0'/%3E%3Ccircle cx='17.5' cy='9' r='2.4'/%3E%3C/svg%3E");
+}
+
+/* ---------- boxes / panels / tables ---------- */
+body.as-chrome .box,
+body.as-chrome .panel{
+  background:#FFFFFF !important;border:1px solid #E9EEF4 !important;border-radius:14px !important;
+  box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px -18px rgba(15,23,42,.35) !important;
+  color:#0F172A !important;overflow:hidden;
+}
+body.as-chrome .box-header,
+body.as-chrome .panel-heading{
+  background:transparent !important;color:#0F172A !important;
+  border-bottom:1px solid #E9EEF4 !important;padding:13px 15px !important;
+}
+body.as-chrome .box-title,
+body.as-chrome .panel-title{color:#0F172A !important;font-size:13.5px !important;font-weight:800 !important}
+body.as-chrome .box-body,body.as-chrome .panel-body{color:#0F172A !important}
+body.as-chrome .box .btn.bg-teal,body.as-chrome .box .btn.bg-teal:hover{
+  background:#F8FAFC !important;color:#475569 !important;border:1px solid #E2E8F0 !important;
+}
+body.as-chrome .table{color:#334155 !important;background:transparent !important}
+body.as-chrome .table > thead > tr > th{
+  color:#64748B !important;font-size:11.5px;font-weight:700;background:#F8FAFC !important;
+  border-bottom:1px solid #E9EEF4 !important;
+}
+body.as-chrome .table > tbody > tr > td{border-top:1px solid #E9EEF4 !important;color:#334155 !important;font-size:12.5px}
+body.as-chrome .table-striped > tbody > tr:nth-of-type(odd){background:#FCFDFE !important}
+body.as-chrome .table > tbody > tr:hover > td{background:#F8FAFC !important}
+
+/* ---------- buttons, forms, badges, alerts ---------- */
+body.as-chrome .btn{border-radius:9px !important;font-weight:700 !important;font-size:12.5px !important;border:1px solid #E2E8F0}
+body.as-chrome .btn-primary,body.as-chrome .btn-info,body.as-chrome .btn-success{
+  background:#6366F1 !important;border-color:#6366F1 !important;color:#fff !important;
+  box-shadow:0 8px 18px -10px rgba(99,102,241,.9);
+}
+body.as-chrome .btn-primary:hover{background:#4F46E5 !important;border-color:#4F46E5 !important}
+body.as-chrome .btn-default,body.as-chrome .btn-secondary{background:#fff !important;color:#334155 !important;border-color:#E2E8F0 !important}
+body.as-chrome .btn-danger{background:#F43F5E !important;border-color:#F43F5E !important;color:#fff !important}
+body.as-chrome .form-control,body.as-chrome .select2-selection{
+  background:#fff !important;border:1px solid #E2E8F0 !important;color:#0F172A !important;
+  border-radius:10px !important;box-shadow:none !important;
+}
+body.as-chrome .form-control:focus{border-color:#6366F1 !important;box-shadow:0 0 0 3px rgba(99,102,241,.14) !important}
+body.as-chrome .form-control::placeholder{color:#94A3B8 !important}
+body.as-chrome .badge{background:#EEF2FF;color:#4338CA;font-weight:700;border-radius:999px}
+body.as-chrome .label-success,body.as-chrome .badge-success{background:#ECFDF5 !important;color:#047857 !important}
+body.as-chrome .label-warning,body.as-chrome .badge-warning{background:#FFFBEB !important;color:#B45309 !important}
+body.as-chrome .label-danger,body.as-chrome .badge-danger{background:#FFF1F2 !important;color:#BE123C !important}
+body.as-chrome .label-info,body.as-chrome .badge-info{background:#EFF6FF !important;color:#1D4ED8 !important}
+body.as-chrome .alert-warning{background:#FFFBEB !important;border:1px solid #FDE68A !important;color:#B45309 !important}
+body.as-chrome .alert-danger{background:#FFF1F2 !important;border:1px solid #FECDD3 !important;color:#BE123C !important}
+body.as-chrome .dropdown-menu{background:#fff !important;border:1px solid #E2E8F0 !important;border-radius:12px;
+  box-shadow:0 20px 44px rgba(15,23,42,.14)}
+body.as-chrome .dropdown-menu > li > a{color:#334155 !important}
+body.as-chrome .dropdown-menu > li > a:hover{background:#F1F5F9 !important;color:#0F172A !important}
+body.as-chrome .modal-content{background:#fff !important;border:1px solid #E2E8F0 !important;border-radius:16px !important;color:#0F172A}
+body.as-chrome .modal-header,body.as-chrome .modal-footer{border-color:#E9EEF4 !important}
+
+/* ---------- dashboard toolbar ---------- */
+body.as-chrome .dash-toolbar .dash-refresh{
+  background:#fff !important;border:1px solid #E2E8F0 !important;color:#475569 !important;border-radius:9px !important;
+}
+body.as-chrome .dash-toolbar .dash-refresh:hover{border-color:#C7D2FE !important;color:#4F46E5 !important}
+
+/* ---------- RTL polish ---------- */
+html[dir="rtl"] body.as-chrome .sidebar-menu > li > a{text-align:right}
+html[dir="rtl"] body.as-chrome .pull-right{float:left !important}
+
+/* ---------- footer: bidi fix (the © line rendered scrambled under RTL) ----------
+   NuxBill's RTL build flips left/right inside every rule (ui/cache/rtl/...),
+   which is why a plain text-align:right came out as left on the panel.
+   These two rules use html[dir="rtl"] (the RTL build leaves dir-scoped rules
+   alone) and text-align:end, which has no left/right to flip:
+   end = right in the LTR footer, end = left inside the RTL #version. */
+html[dir="rtl"] body.as-chrome .main-footer{direction:ltr !important;text-align:end !important}
+html[dir="rtl"] body.as-chrome .main-footer #version{direction:rtl !important;text-align:end !important}
+
+/* ==========================================================================
+   v3 — colour system + narrow screens
+   ========================================================================== */
+
+:root{
+  --fr-indigo:#6366F1; --fr-indigo-dark:#4F46E5; --fr-indigo-deep:#4338CA;
+  --fr-indigo-light:#818CF8; --fr-indigo-pale:#A5B4FC; --fr-indigo-soft:#EEF2FF;
+  --fr-emerald:#10B981; --fr-emerald-dark:#059669; --fr-emerald-soft:#ECFDF5;
+  --fr-amber:#F59E0B; --fr-amber-dark:#D97706; --fr-amber-soft:#FFFBEB;
+  --fr-rose:#F43F5E; --fr-rose-dark:#BE123C; --fr-rose-soft:#FFF1F2;
+  --fr-slate-900:#0F172A; --fr-slate-700:#334155; --fr-slate-500:#64748B;
+  --fr-slate-300:#CBD5E1; --fr-slate-200:#E2E8F0; --fr-slate-100:#F1F5F9;
+}
+
+/* content links: one indigo, not the old bootstrap blue */
+body.as-chrome .content a:not(.btn){color:var(--fr-indigo-dark)}
+body.as-chrome .content a:not(.btn):hover{color:var(--fr-indigo-deep)}
+
+/* table heads: page tint instead of grey */
+body.as-chrome .table > thead > tr > th{
+  background:var(--fr-slate-100) !important;color:var(--fr-slate-700) !important;
+  border-bottom:1px solid var(--fr-slate-200) !important;
+}
+
+/* ---------- narrow screens (tablet / phone) ---------- */
+@media (max-width: 991.98px){
+  body.as-chrome .content-wrapper{padding-left:12px !important;padding-right:12px !important}
+  body.as-chrome .dash-blocks{gap:12px !important}
+}
+
+@media (max-width: 767.98px){
+  body.as-chrome{overflow-x:hidden}
+  body.as-chrome .content-wrapper{padding:10px 8px 64px !important}
+  body.as-chrome .row{margin-left:-5px !important;margin-right:-5px !important}
+  body.as-chrome .row > [class*="col-"]{padding-left:5px !important;padding-right:5px !important}
+  body.as-chrome .table-responsive{overflow-x:auto !important;-webkit-overflow-scrolling:touch}
+  body.as-chrome .panel,body.as-chrome .box,body.as-chrome .isp-card{border-radius:14px !important}
+  body.as-chrome .panel-heading,body.as-chrome .box-header{padding:12px 14px !important;font-size:14px !important}
+  body.as-chrome .dash-toolbar{flex-wrap:wrap !important;gap:8px !important}
+  body.as-chrome .main-footer{height:auto !important;min-height:46px !important;padding:8px 12px !important}
+  body.as-chrome canvas{max-width:100% !important}
+  body.as-chrome .content-header h1{font-size:20px !important}
+}
+
+@media (max-width: 480px){
+  body.as-chrome .content-wrapper{padding:8px 6px 64px !important}
+  body.as-chrome .btn{padding:6px 10px !important;font-size:12px !important}
+  body.as-chrome .panel-heading,body.as-chrome .box-header{font-size:13px !important}
+  body.as-chrome .content-header h1{font-size:18px !important}
+}
+
+/* settings: the sticky Save bar sat on top of the last field on a phone.
+   Room under the last field lets it scroll clear of the bar. */
+@media (max-width: 767.98px){
+  body.as-chrome .st .tab-pane.active{padding-bottom:0 !important}
+  body.as-chrome .st .tab-pane.active > *:nth-last-child(2){margin-bottom:88px !important}
+}
+
+/* ==========================================================================
+   v5 — readable text on every list/table page + light content tokens
+   The panel can carry a dark-mode class (the user's colour preference) while
+   the Friends theme paints every surface white. The content design systems
+   (.ls lists, .st settings, customer cards) then keep their DARK tokens:
+   light grey text on white cards and a black search field.
+   This block puts every content token back on the light set, and states the
+   table colours outright so they cannot drift.
+   Logical properties only — NuxBill's RTL build flips left/right.
+   ========================================================================== */
+
+/* 1. the source tokens the content systems read */
+.dark-mode,.dark,body.dark-mode,body.dark{
+  --foreground:#1F2937;
+  --muted-foreground:#475569;
+  --card:#FFFFFF;
+  --muted:#F8FAFC;
+  --border:#E2E8F0;
+  --input-bg:#FFFFFF;
+  --input-bg-focus:#FFFFFF;
+  --cv-bg:#FFFFFF;--cv-fg:#1F2937;--cv-muted:#475569;--cv-border:#E2E8F0;
+  --cv-accent:#F8FAFC;--cv-pri:#6366F1;--cv-pri-fill:#6366F1;--cv-pri-soft:rgba(99,102,241,.10);
+}
+
+/* 2. the dark values hardcoded inside the list / settings / customer scopes */
+.dark-mode .ls,.dark-mode .st,.dark-mode .edit-form-card,.dark-mode .customer-edit-actions,
+.dark .ls,.dark .st,.dark .edit-form-card,.dark .customer-edit-actions,
+body.dark-mode .ls,body.dark-mode .st,body.dark-mode .edit-form-card,body.dark-mode .customer-edit-actions{
+  --ls-ink:#1F2937;--ls-muted:#475569;--ls-line:#E2E8F0;--ls-card:#FFFFFF;
+  --ls-soft:#F8FAFC;--ls-accent:#6366F1;--ls-accent-soft:rgba(99,102,241,.10);
+  --ls-fill:#6366F1;--ls-field:#FFFFFF;--ls-field-line:#E2E8F0;
+}
+
+/* 3. the same values when no dark class is present */
+.ls,.st,.edit-form-card,.customer-edit-actions{
+  --ls-ink:#1F2937;--ls-muted:#475569;--ls-line:#E2E8F0;--ls-card:#FFFFFF;
+  --ls-soft:#F8FAFC;--ls-accent:#6366F1;--ls-accent-soft:rgba(99,102,241,.10);
+  --ls-fill:#6366F1;--ls-field:#FFFFFF;--ls-field-line:#E2E8F0;
+}
+
+/* 4. table text: dark and readable, headers a step darker than the values */
+body.as-chrome .ls-table td,
+body.as-chrome .ls-table td .ls-strong,
+body.as-chrome .ls-table td b,
+body.as-chrome .ls-table td a:not(.ls-btn){color:#1F2937 !important}
+body.as-chrome .ls-table th{color:#334155 !important;font-weight:700 !important}
+body.as-chrome .ls-dim,
+body.as-chrome .ls-table td small,
+body.as-chrome .ls-table td .ls-dim{color:#64748B !important}
+
+/* 5. search fields: white with a light border, like every other field */
+body.as-chrome .ls-search input{
+  background:#FFFFFF !important;border:1px solid #E2E8F0 !important;color:#1F2937 !important;
+}
+body.as-chrome .ls-search input::placeholder{color:#94A3B8 !important}
+body.as-chrome .ls-search i{color:#64748B !important}
+body.as-chrome .main-header .navbar .searchTerm,
+body.as-chrome #searchOverlay .searchTerm{
+  background:#FFFFFF !important;color:#1F2937 !important;border:1px solid #E2E8F0 !important;
+}
+body.as-chrome .main-header .navbar .searchTerm::placeholder,
+body.as-chrome #searchOverlay .searchTerm::placeholder{color:#94A3B8 !important}
+
+/* 6. body copy inside these pages never sits lighter than #475569 */
+body.as-chrome .ls,body.as-chrome .st,
+body.as-chrome .edit-form-card,body.as-chrome .customer-edit-actions{color:#1F2937}
+
+/* the search field is a field, not a full-width band */
+@media (min-width: 768px){
+  body.as-chrome .ls-search{max-width:460px}
+}
