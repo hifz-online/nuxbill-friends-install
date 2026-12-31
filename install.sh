@@ -6,7 +6,7 @@
 set -euo pipefail
 
 APP_DIR="/opt/nuxbill"
-PANEL_PORT="${PANEL_PORT:-8080}"
+PANEL_PORT="${PANEL_PORT:-8090}"
 DB_HOST_PORT="${DB_HOST_PORT:-3307}"
 SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -32,12 +32,20 @@ fi
 echo "using: $DC"
 
 say "Checking ports"
+# this server already runs sas-go on 8080/8081/8880, apache on 80/443 and MySQL 5.7 on 3306.
+# the panel takes 8090 and its own MySQL takes 127.0.0.1:3307; nothing else is touched.
 for p in "$PANEL_PORT" "$DB_HOST_PORT"; do
   if ss -ltn 2>/dev/null | awk '{print $4}' | grep -qE "[:.]$p$"; then
     die "port $p is already in use on this server"
   fi
 done
-echo "ports $PANEL_PORT and $DB_HOST_PORT are free"
+if [ "$PANEL_PORT" = "8080" ] || [ "$PANEL_PORT" = "8081" ] || [ "$PANEL_PORT" = "8880" ]; then
+  die "port $PANEL_PORT belongs to sas-go on this server, pick another (default is 8090)"
+fi
+if [ "$DB_HOST_PORT" = "3306" ]; then
+  die "port 3306 is the SAS MySQL 5.7 server, never use it (default is 3307)"
+fi
+echo "ports $PANEL_PORT (panel) and $DB_HOST_PORT (panel MySQL) are free"
 
 say "Copying files to $APP_DIR"
 mkdir -p "$APP_DIR/data/db" "$APP_DIR/data/backups" "$APP_DIR/schema"
